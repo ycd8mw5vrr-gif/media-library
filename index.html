@@ -18,6 +18,7 @@ body[data-k=cds]{--red:light-dark(#5b3fa8,#4a3390)}
 body[data-k=movies]{--red:light-dark(#1d4e89,#173f70)}
 body[data-k=tv]{--red:light-dark(#0f7a7a,#0c6464)}
 body[data-k=games]{--red:light-dark(#c2560d,#a3480b)}
+.booktag{position:absolute;left:6px;top:6px;z-index:2;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:#8a8f98;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}.booktag.own{background:#1f8a4c}
 .tradetag{position:absolute;left:6px;bottom:6px;z-index:2;background:#ffcf33;color:#141414;font-weight:800;font-size:12px;letter-spacing:.02em;padding:3px 8px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .sheet button.opt{display:block;width:100%;min-height:48px;margin-top:8px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:16px}
 .sheet button.opt.danger{color:#fff;background:#c62d1f;border-color:#c62d1f}
@@ -364,7 +365,9 @@ function render(){
     if(L!==last){html+=`<div class="divider" id="L-${L==='#'?'num':L}"><h2>${L}</h2></div>`;last=L}
     const rb=kind==='books'&&(canEdit||r.status)?`<span class="readbox ${r.status}" ${canEdit?`data-read="${esc(r.id)}" role="button" aria-haspopup="menu" tabindex="0"`:''} aria-label="${STLABEL[r.status]||'Not read'}" title="${STLABEL[r.status]||'Not read'}"></span>`:'';
     const tb=MUSIC(kind)&&r.trade?'<span class="tradetag">Trade</span>':'';
-    html+=`<button class="rec" data-id="${esc(r.id)}"><div class="cov">${coverHTML(r)}${rb}${tb}</div><b>${esc(r.title)}</b><small>${esc(r.person)}${r.year?' · '+esc(r.year):''}${kind==='records'&&is45(r)?' · 45':''}</small>${m.hit?`<span class="hit">${esc(m.hit)}</span>`:''}</button>`;
+    const bs=(kind==='movies'||kind==='tv')&&r.basedOn&&r.basedOn.t?r.basedOn:null,own=bs&&bs.b&&data.books.some(x=>x.id===bs.b);
+    const bk=bs?`<span class="booktag${own?' own':''}" title="${own?'Based on a book in your library':'Based on a book'}" aria-label="${own?'Based on a book in your library':'Based on a book'}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5 3.5A2.5 2.5 0 0 1 7.5 1H20v17H7.5a1 1 0 0 0 0 2H20v3H7.5A2.5 2.5 0 0 1 5 20.5z"/></svg></span>`:'';
+    html+=`<button class="rec" data-id="${esc(r.id)}"><div class="cov">${coverHTML(r)}${rb}${tb}${bk}</div><b>${esc(r.title)}</b><small>${esc(r.person)}${r.year?' · '+esc(r.year):''}${kind==='records'&&is45(r)?' · 45':''}</small>${m.hit?`<span class="hit">${esc(m.hit)}</span>`:''}</button>`;
   }
   out.innerHTML=`<div class="grid">${html}</div>`;
 }
