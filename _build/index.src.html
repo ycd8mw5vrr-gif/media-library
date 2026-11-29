@@ -374,7 +374,7 @@ function srcHTML(r){
     const bk=s.b&&data.books.find(x=>x.id===s.b);
     if(bk)return `<div class="srcs">${jumpCard('books',bk,lab,(bk.person?bk.person+' · ':'')+'In your library')}</div>`;
     const q=encodeURIComponent(s.t.replace(/^the .*novels$/i,m=>m)+' '+s.a);
-    return `<div class="srcs"><div class="jump find"><span class="jc">${phHTML({id:'src-'+r.id,title:s.t,person:s.a},'books')}</span><span><small>${esc(lab)}</small><b>${esc(s.t)}</b><em>${esc(s.a)}${s.a?' · ':''}Not in your library</em>
+    return `<div class="srcs"><div class="jump find"><span class="jc">${coverHTML({id:'src-'+r.id,title:s.t,person:s.a},'books')}</span><span><small>${esc(lab)}</small><b>${esc(s.t)}</b><em>${esc(s.a)}${s.a?' · ':''}Not in your library</em>
       <span class="flinks"><a href="https://openlibrary.org/search?q=${q}" target="_blank" rel="noopener">Find the book ↗</a><a href="https://bookshop.org/search?keywords=${q}" target="_blank" rel="noopener">Buy it ↗</a></span></span></div></div>`}
   if(kind==='books'){const out=[];for(const k of ['movies','tv'])for(const m of data[k])if(m.basedOn&&m.basedOn.b===r.id)out.push(jumpCard(k,m,m.basedOn.k==='related'?'Related '+(k==='tv'?'show':'movie'):(k==='tv'?'Adapted as a show':'Adapted as a movie'),[m.year,m.format].filter(Boolean).join(' · ')));
     return out.length?`<div class="srcs">${out.join('')}</div>`:''}
