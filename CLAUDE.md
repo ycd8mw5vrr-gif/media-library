@@ -19,3 +19,8 @@ When Hayden names a new record, CD, movie, TV show, game or book:
    - run `python3 -I _build/sync.py`, commit and push (Netlify updates in about a minute);
    - republish the Claude page so visitors there see it too (the page may need to be switched to private for publishing).
 4. Tell him in a line or two what was added; ask only if the shelf is genuinely unclear (vinyl vs CD, etc.).
+
+## Don't replace existing artwork
+
+Covers Hayden supplied (his photos, the Apple TV screen-recording posters m101–m185, the media-covers zip) are final.
+Never swap them for other artwork unless he asks for that specific item.
