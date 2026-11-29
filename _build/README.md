@@ -8,6 +8,6 @@
 - `pwa-head.html`: home-screen app tags added to the page
 - `sync.py`: turns database dumps from the Claude page into `snap/`, then rebuilds `index.html`
 
-Daily sync: dump each collection of Claude artifact 1485ddec-9543-4ff5-b916-8c605cee20c0
+Manual sync (when Hayden asks): dump each collection of Claude artifact 1485ddec-9543-4ff5-b916-8c605cee20c0
 (records, cds, movies, tv, games, books) to `<dir>/<collection>.jsonl` (one document per line,
 as db_list prints them), run `python3 -I _build/sync.py <dir>`, commit and push if `index.html` changed.

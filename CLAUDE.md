@@ -2,7 +2,7 @@
 
 Live site: https://courageous-ganache-2d0e9e.netlify.app (Netlify deploys this repo's `main` on every push, no build step).
 Claude page: artifact `1485ddec-9543-4ff5-b916-8c605cee20c0` (its database is the master copy; shelves: records, cds, movies, tv, games, books).
-Build tools and data live in `_build/` (see `_build/README.md`). A scheduled task syncs the Claude page's database into this repo daily at 5 pm Central.
+Build tools and data live in `_build/` (see `_build/README.md`). No automatic sync: Hayden pushes updates manually by asking in a chat (e.g. "sync my library"), which runs the daily-sync steps in `_build/README.md` once.
 
 ## Protocol for adding new media (Hayden's standing instruction)
 
